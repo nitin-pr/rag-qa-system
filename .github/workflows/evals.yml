@@ -3,7 +3,7 @@ name: RAG Eval Suite
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [master]
 
 jobs:
   unit-tests:
