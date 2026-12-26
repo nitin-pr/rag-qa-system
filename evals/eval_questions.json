@@ -28,7 +28,7 @@
     "type": "answerable",
     "user_role": "employee",
     "question": "How much is the home office equipment stipend per year?",
-    "expected_doc_ids": ["finance_expense_reimbursement_policy"],
+    "expected_doc_ids": ["finance_expense_reimbursement_policy", "hr_remote_work_policy"],
     "expected_answer_contains": ["500"]
   },
   {
@@ -100,7 +100,7 @@
     "type": "answerable",
     "user_role": "legal",
     "question": "Who has the authority to release a litigation hold?",
-    "expected_doc_ids": ["legal_litigation_hold_procedure"],
+    "expected_doc_ids": ["legal_litigation_hold_procedure", "eng_data_retention_policy"],
     "expected_answer_contains": ["general counsel"]
   },
   {

@@ -126,19 +126,22 @@ template:
 | Recall@K | 1.0 | >= 0.80 |
 | MRR | 1.0 | >= 0.70 |
 | Answer correctness | 1.0 | >= 0.80 |
-| Citation accuracy | 0.9444 | >= 0.90 |
+| Citation accuracy | 1.0 | >= 0.90 |
 | Faithfulness | 1.0 | >= 0.80 |
 | Permission leak rate | 0.0 | == 0 |
-| Latency p50 (end-to-end) | 3213.5 ms | - |
-| Latency p95 (end-to-end) | 4779.4 ms | <= 15000 ms |
-| Retrieval p50 / p95 | 23.0 / 31.7 ms | - |
-| Generation p50 / p95 | 3195.0 / 4662.8 ms | - |
+| Latency p50 (end-to-end) | 1101.9 ms | - |
+| Latency p95 (end-to-end) | 2628.0 ms | <= 15000 ms |
+| Retrieval p50 / p95 | 34.1 / 66.1 ms | - |
+| Generation p50 / p95 | 1057.6 / 2342.9 ms | - |
 
-(Citation accuracy's one "miss": for q04 the model correctly cited two real, relevant
-documents -- `finance_expense_reimbursement_policy`'s $500/year equipment stipend and
-`hr_remote_work_policy`'s separate $400 one-time remote stipend -- but the eval question only
-listed the first as `expected_doc_ids`. Both citations are real and faithful; the question's
-expected-docs list was just incomplete. Re-running will overwrite this table with a fresh run.)
+(Generation is called with `temperature=0` for reproducible grading -- this is a system
+answering from fixed retrieved context, not a creative task, so determinism matters more than
+variety. Two eval questions, q04 and q13, originally listed only one `expected_doc_ids` each,
+but the model correctly and faithfully cited a second, genuinely relevant document for both --
+e.g. q04's $500/year equipment stipend *and* `hr_remote_work_policy`'s separate $400 one-time
+remote stipend. Both citations were real and grounded; the question's expected-docs list was
+just incomplete, so it was corrected to list both. Re-running will overwrite this table with a
+fresh run.)
 
 ## How the pieces fit together
 

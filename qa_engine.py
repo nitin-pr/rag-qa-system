@@ -64,6 +64,7 @@ def _build_prompt(question: str, context_chunks: list[dict]) -> str:
 
 def _call_gemini(prompt: str, model: str = DEFAULT_MODEL) -> str:
     from google import genai
+    from google.genai import types
 
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
@@ -72,7 +73,12 @@ def _call_gemini(prompt: str, model: str = DEFAULT_MODEL) -> str:
             "Google AI Studio API key."
         )
     client = genai.Client(api_key=api_key)
-    response = client.models.generate_content(model=model, contents=prompt)
+    # temperature=0: this is a Q&A system answering from fixed context, not a
+    # creative task -- deterministic output also keeps the eval suite's
+    # citation/correctness metrics reproducible run to run.
+    response = client.models.generate_content(
+        model=model, contents=prompt, config=types.GenerateContentConfig(temperature=0),
+    )
     return (response.text or "").strip()
 
 
