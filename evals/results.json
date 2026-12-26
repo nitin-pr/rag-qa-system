@@ -1,0 +1,18 @@
+{
+  "recall_at_k": 1.0,
+  "mrr": 1.0,
+  "answer_correctness": 1.0,
+  "citation_accuracy": 0.9444,
+  "faithfulness": 1.0,
+  "permission_leak_rate": 0.0,
+  "permission_leak_details": [],
+  "latency": {
+    "end_to_end_p50_ms": 3213.5,
+    "end_to_end_p95_ms": 4779.38,
+    "retrieval_p50_ms": 22.95,
+    "retrieval_p95_ms": 31.74,
+    "generation_p50_ms": 3194.97,
+    "generation_p95_ms": 4662.76
+  },
+  "n_questions": 27
+}

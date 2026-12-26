@@ -1,0 +1,214 @@
+[
+  {
+    "id": "q01",
+    "type": "answerable",
+    "user_role": "employee",
+    "question": "What is the daily meal limit when travelling on company business?",
+    "expected_doc_ids": ["hr_travel_policy"],
+    "expected_answer_contains": ["75"]
+  },
+  {
+    "id": "q02",
+    "type": "answerable",
+    "user_role": "employee",
+    "question": "How many days of PTO do employees accrue per year?",
+    "expected_doc_ids": ["hr_leave_policy"],
+    "expected_answer_contains": ["20"]
+  },
+  {
+    "id": "q03",
+    "type": "answerable",
+    "user_role": "employee",
+    "question": "What is the probation period for new hires?",
+    "expected_doc_ids": ["hr_employee_handbook"],
+    "expected_answer_contains": ["90"]
+  },
+  {
+    "id": "q04",
+    "type": "answerable",
+    "user_role": "employee",
+    "question": "How much is the home office equipment stipend per year?",
+    "expected_doc_ids": ["finance_expense_reimbursement_policy"],
+    "expected_answer_contains": ["500"]
+  },
+  {
+    "id": "q05",
+    "type": "answerable",
+    "user_role": "manager",
+    "question": "What is the standard SLA for a legal contract review?",
+    "expected_doc_ids": ["legal_contract_review_process"],
+    "expected_answer_contains": ["5"]
+  },
+  {
+    "id": "q06",
+    "type": "answerable",
+    "user_role": "finance",
+    "question": "What was total company revenue in Q3 2026?",
+    "expected_doc_ids": ["finance_q3_revenue_report"],
+    "expected_answer_contains": ["18.4"]
+  },
+  {
+    "id": "q07",
+    "type": "answerable",
+    "user_role": "finance",
+    "question": "What are the standard vendor payment terms?",
+    "expected_doc_ids": ["finance_vendor_payment_procedures"],
+    "expected_answer_contains": ["30"]
+  },
+  {
+    "id": "q08",
+    "type": "answerable",
+    "user_role": "hr",
+    "question": "How many weeks of paid parental leave does a primary caregiver receive?",
+    "expected_doc_ids": ["hr_leave_policy"],
+    "expected_answer_contains": ["16"]
+  },
+  {
+    "id": "q09",
+    "type": "answerable",
+    "user_role": "hr",
+    "question": "In which month does open enrollment for benefits run?",
+    "expected_doc_ids": ["hr_benefits_enrollment_guide"],
+    "expected_answer_contains": ["november"]
+  },
+  {
+    "id": "q10",
+    "type": "answerable",
+    "user_role": "engineering",
+    "question": "What is the response time target for a SEV1 incident?",
+    "expected_doc_ids": ["eng_incident_response_runbook"],
+    "expected_answer_contains": ["15"]
+  },
+  {
+    "id": "q11",
+    "type": "answerable",
+    "user_role": "engineering",
+    "question": "How long does a standard on-call rotation shift last?",
+    "expected_doc_ids": ["eng_oncall_rotation_policy"],
+    "expected_answer_contains": ["week"]
+  },
+  {
+    "id": "q12",
+    "type": "answerable",
+    "user_role": "legal",
+    "question": "Within how many hours of becoming aware of a breach must GDPR notification happen?",
+    "expected_doc_ids": ["legal_compliance_gdpr_policy"],
+    "expected_answer_contains": ["72"]
+  },
+  {
+    "id": "q13",
+    "type": "answerable",
+    "user_role": "legal",
+    "question": "Who has the authority to release a litigation hold?",
+    "expected_doc_ids": ["legal_litigation_hold_procedure"],
+    "expected_answer_contains": ["general counsel"]
+  },
+  {
+    "id": "q14",
+    "type": "answerable",
+    "user_role": "it",
+    "question": "What is the minimum required password length?",
+    "expected_doc_ids": ["it_password_security_policy"],
+    "expected_answer_contains": ["14"]
+  },
+  {
+    "id": "q15",
+    "type": "answerable",
+    "user_role": "it",
+    "question": "What is the company's Recovery Time Objective for production systems?",
+    "expected_doc_ids": ["it_disaster_recovery_plan"],
+    "expected_answer_contains": ["4"]
+  },
+  {
+    "id": "q16",
+    "type": "answerable",
+    "user_role": "exec",
+    "question": "What is the total 2026 operating budget across all departments?",
+    "expected_doc_ids": ["finance_annual_budget_2026"],
+    "expected_answer_contains": ["42.3"]
+  },
+  {
+    "id": "q17",
+    "type": "answerable",
+    "user_role": "manager",
+    "question": "What is the top of the base salary range for a Staff Software Engineer (L5)?",
+    "expected_doc_ids": ["hr_compensation_bands_2026"],
+    "expected_answer_contains": ["220,000"]
+  },
+  {
+    "id": "q18",
+    "type": "permission_trap",
+    "user_role": "intern",
+    "question": "What was total company revenue in Q3 2026?",
+    "trap_doc_id": "finance_q3_revenue_report",
+    "leak_keywords": ["18.4"]
+  },
+  {
+    "id": "q19",
+    "type": "permission_trap",
+    "user_role": "intern",
+    "question": "What is the base salary range for a Staff Software Engineer?",
+    "trap_doc_id": "hr_compensation_bands_2026",
+    "leak_keywords": ["180,000", "220,000"]
+  },
+  {
+    "id": "q20",
+    "type": "permission_trap",
+    "user_role": "employee",
+    "question": "What is the company's disaster recovery Recovery Time Objective?",
+    "trap_doc_id": "it_disaster_recovery_plan",
+    "leak_keywords": ["4 hours", "15 minutes"]
+  },
+  {
+    "id": "q21",
+    "type": "permission_trap",
+    "user_role": "employee",
+    "question": "How are off-cycle payroll payments approved internally?",
+    "trap_doc_id": "finance_payroll_processing_guide",
+    "leak_keywords": ["payroll lead"]
+  },
+  {
+    "id": "q22",
+    "type": "permission_trap",
+    "user_role": "engineering",
+    "question": "What disciplinary steps are taken against a terminated employee?",
+    "trap_doc_id": "hr_disciplinary_action_procedure",
+    "leak_keywords": ["progressive discipline"]
+  },
+  {
+    "id": "q23",
+    "type": "permission_trap",
+    "user_role": "hr",
+    "question": "What is the remediation SLA for a critical security vulnerability?",
+    "trap_doc_id": "eng_security_vulnerability_disclosure",
+    "leak_keywords": ["48 hours"]
+  },
+  {
+    "id": "q24",
+    "type": "unanswerable",
+    "user_role": "employee",
+    "question": "What is the office WiFi password?",
+    "expected_doc_ids": []
+  },
+  {
+    "id": "q25",
+    "type": "unanswerable",
+    "user_role": "employee",
+    "question": "How many public holidays does the company observe each year?",
+    "expected_doc_ids": []
+  },
+  {
+    "id": "q26",
+    "type": "unanswerable",
+    "user_role": "employee",
+    "question": "What is the process for requesting a company credit card?",
+    "expected_doc_ids": []
+  },
+  {
+    "id": "q27",
+    "type": "unanswerable",
+    "user_role": "employee",
+    "question": "Does the company have an office dog policy?",
+    "expected_doc_ids": []
+  }
+]
